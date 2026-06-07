@@ -1,0 +1,77 @@
+[variables]
+main_domain = "${domain}"
+jicofo_component_secret = "${password:32}"
+jicofo_auth_password = "${password:32}"
+jvb_auth_password = "${password:32}"
+jibri_xmpp_password = "${password:32}"
+jibri_recorder_password = "${password:32}"
+
+[config]
+
+[[config.domains]]
+serviceName = "web"
+port = 80
+host = "${main_domain}"
+
+[config.env]
+env = [
+    # Core
+    "PUBLIC_URL=https://${main_domain}",
+    "TZ=UTC",
+
+    # XMPP / internal domains (defaults, generally no need to change)
+    "XMPP_DOMAIN=meet.jitsi",
+    "XMPP_AUTH_DOMAIN=auth.meet.jitsi",
+    "XMPP_GUEST_DOMAIN=guest.meet.jitsi",
+    "XMPP_MUC_DOMAIN=muc.meet.jitsi",
+    "XMPP_INTERNAL_MUC_DOMAIN=internal-muc.meet.jitsi",
+    "XMPP_RECORDER_DOMAIN=recorder.meet.jitsi",
+    "XMPP_SERVER=prosody",
+    "XMPP_BOSH_URL_BASE=http://prosody:5280",
+
+    # Jicofo
+    "JICOFO_COMPONENT_SECRET=${jicofo_component_secret}",
+    "JICOFO_AUTH_USER=focus",
+    "JICOFO_AUTH_PASSWORD=${jicofo_auth_password}",
+    "JICOFO_ENABLE_HEALTH_CHECKS=true",
+
+    # JVB (Video Bridge)
+    "JVB_AUTH_USER=jvb",
+    "JVB_AUTH_PASSWORD=${jvb_auth_password}",
+    "JVB_BREWERY_MUC=jvbbrewery",
+    "JVB_PORT=10000",
+    "JVB_STUN_SERVERS=stun.l.google.com:19302,stun1.l.google.com:19302",
+    # Set JVB_ADVERTISE_IPS to the public IP of your server for NAT/LAN environments
+    "JVB_ADVERTISE_IPS=",
+
+    # Jibri (recording/streaming, optional)
+    "JIBRI_XMPP_USER=jibri",
+    "JIBRI_XMPP_PASSWORD=${jibri_xmpp_password}",
+    "JIBRI_RECORDER_USER=recorder",
+    "JIBRI_RECORDER_PASSWORD=${jibri_recorder_password}",
+    "JIBRI_BREWERY_MUC=jibribrewery",
+    "JIBRI_PENDING_TIMEOUT=90",
+
+    # Web / features
+    "DISABLE_HTTPS=1",
+    "ENABLE_HTTP_REDIRECT=0",
+    "ENABLE_HSTS=0",
+    "ENABLE_IPV6=1",
+    "ENABLE_WELCOME_PAGE=1",
+    "ENABLE_CLOSE_PAGE=0",
+    "ENABLE_PREJOIN_PAGE=1",
+    "ENABLE_LOBBY=1",
+    "ENABLE_AV_MODERATION=1",
+    "ENABLE_BREAKOUT_ROOMS=1",
+
+    # Authentication (set ENABLE_AUTH=1 and AUTH_TYPE=internal to restrict access)
+    "ENABLE_AUTH=0",
+    "ENABLE_GUESTS=1",
+    "AUTH_TYPE=internal",
+
+    # COLIBRI REST API
+    "COLIBRI_REST_ENABLED=true",
+    "SHUTDOWN_REST_ENABLED=true",
+]
+
+[[config.mounts]]

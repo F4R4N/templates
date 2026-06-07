@@ -6799,5 +6799,23 @@
       "saml",
       "multi-tenant"
     ]
+  },
+  {
+    "id": "jitsi-meet",
+    "name": "Jitsi Meet",
+    "version": "latest",
+    "description": "Jitsi Meet - Secure, Simple and Scalable Video Conferences that you use as a standalone app or embed in your web application.",
+    "logo": "jitsi.png",
+    "links": {
+      "github": "https://github.com/jitsi/jitsi-meet",
+      "website": "https://jitsi.org/meet/",
+      "docs": "https://jitsi.github.io/handbook/docs/intro/"
+    },
+    "tags": [
+      "meet",
+      "video",
+      "webrtc",
+      "video-confrencing"
+    ]
   }
 ]
